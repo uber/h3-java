@@ -54,7 +54,9 @@ class TestH3CoreCrossCompile {
             "/darwin-arm/libh3-java.dylib",
             "/freebsd-x64/libh3-java.so",
             "/android-arm/libh3-java.so",
-            "/android-arm64/libh3-java.so");
+            "/android-arm64/libh3-java.so",
+            "/android-x86/libh3-java.so",
+            "/android-x86_64/libh3-java.so");
     for (String name : resources) {
       assertNotNull(H3CoreLoader.class.getResource(name), name + " is an included resource");
     }
