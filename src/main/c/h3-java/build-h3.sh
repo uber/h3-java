@@ -214,8 +214,13 @@ for image in $DOCKCROSS_IMAGES; do
         SPECIAL_ANDROID_FLAGS="-DH3_JAVA_ANDROID=ON"
     fi
 
+    SPECIAL_X86_FLAGS=""
+    if [ "$image" = "linux-x86" ]; then
+        SPECIAL_X86_FLAGS="-msse2 -mfpmath=sse"
+    fi
+
     # Perform the actual build inside Docker
-    $BUILD_ROOT/dockcross --args "-v $JAVA_HOME:/java" src/main/c/h3-java/build-h3-docker.sh "$BUILD_ROOT" "$UPGRADE_CMAKE" "$CMAKE_ROOT" "$SPECIAL_ANDROID_FLAGS"
+    $BUILD_ROOT/dockcross --args "-v $JAVA_HOME:/java" src/main/c/h3-java/build-h3-docker.sh "$BUILD_ROOT" "$UPGRADE_CMAKE" "$CMAKE_ROOT" "$SPECIAL_ANDROID_FLAGS $SPECIAL_X86_FLAGS"
 
     if [[ "$image" == android-* ]]; then
         $BUILD_ROOT/dockcross readelf -d "$BUILD_ROOT/lib/libh3-java.so" |
