@@ -211,10 +211,10 @@ for image in $DOCKCROSS_IMAGES; do
         SPECIAL_FLAGS="-DH3_JAVA_ANDROID=ON"
     fi
     if [ "$image" = "android-x86_64" ]; then
-        SPECIAL__FLAGS="-DH3_JAVA_ANDROID=ON"
+        SPECIAL_FLAGS="-DH3_JAVA_ANDROID=ON"
     fi
     if [ "$image" = "linux-x86" ]; then
-        SPECIAL_FLAGS='-DCMAKE_C_FLAGS="-msse2 -mfpmath=sse"'
+        SPECIAL_FLAGS="-DCMAKE_C_FLAGS=-msse2 -mfpmath=sse"
     fi
 
     # Perform the actual build inside Docker

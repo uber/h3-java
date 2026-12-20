@@ -70,6 +70,6 @@ popd
 cmake -DBUILD_SHARED_LIBS=ON \
     "-DH3_BUILD_ROOT=$H3_BUILD_ROOT" \
     -DCMAKE_BUILD_TYPE=Release \
-    $CMAKE_ADDITIONAL \
+    "$CMAKE_ADDITIONAL" \
     /work/src/main/c/h3-java
 make h3-java
