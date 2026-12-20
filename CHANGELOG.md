@@ -7,7 +7,11 @@ for the Linux x64 and Darwin x64 platforms.
 
 ## Unreleased Changes
 ### Added
-- Added support for x86 and x86-64 architectures on Android.
+- `edgeToVertexes` function. (#220)
+
+### Changed
+- Upgraded the core library to v4.6.0. (#220)
+- Added support for x86 and x86-64 architectures on Android. (#221)
 
 ## [4.5.1] - 2026-10-15
 ### Changed

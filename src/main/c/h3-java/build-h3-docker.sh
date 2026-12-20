@@ -60,7 +60,7 @@ cmake -DBUILD_SHARED_LIBS=OFF \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=lib \
-    $CMAKE_ADDITIONAL \
+    "$CMAKE_ADDITIONAL" \
     ../../h3
 make h3
 H3_BUILD_ROOT="$(pwd)"
@@ -70,6 +70,6 @@ popd
 cmake -DBUILD_SHARED_LIBS=ON \
     "-DH3_BUILD_ROOT=$H3_BUILD_ROOT" \
     -DCMAKE_BUILD_TYPE=Release \
-    $CMAKE_ADDITIONAL \
+    "$CMAKE_ADDITIONAL" \
     /work/src/main/c/h3-java
 make h3-java
