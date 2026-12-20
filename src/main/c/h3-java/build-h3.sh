@@ -183,7 +183,7 @@ UPGRADE_CMAKE=false
 CMAKE_ROOT=target/cmake-3.23.2-linux-x86_64
 mkdir -p $CMAKE_ROOT
 
-DOCKCROSS_IMAGES="android-arm android-arm64 linux-arm64 linux-armv5 linux-armv7 linux-s390x linux-ppc64le linux-x64 linux-x86 windows-static-x64 windows-static-x86"
+DOCKCROSS_IMAGES="android-arm android-arm64 android-x86 android-x86_64 linux-arm64 linux-armv5 linux-armv7 linux-s390x linux-ppc64le linux-x64 linux-x86 windows-static-x64 windows-static-x86"
 if ! [ -z $DOCKCROSS_ONLY ]; then
     DOCKCROSS_IMAGES=$DOCKCROSS_ONLY
     echo Building only: $DOCKCROSS_IMAGES
@@ -205,6 +205,12 @@ for image in $DOCKCROSS_IMAGES; do
         SPECIAL_ANDROID_FLAGS="-DH3_JAVA_ANDROID=ON"
     fi
     if [ "$image" = "android-arm64" ]; then
+        SPECIAL_ANDROID_FLAGS="-DH3_JAVA_ANDROID=ON"
+    fi
+    if [ "$image" = "android-x86" ]; then
+        SPECIAL_ANDROID_FLAGS="-DH3_JAVA_ANDROID=ON"
+    fi
+    if [ "$image" = "android-x86_64" ]; then
         SPECIAL_ANDROID_FLAGS="-DH3_JAVA_ANDROID=ON"
     fi
 

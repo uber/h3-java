@@ -6,6 +6,8 @@ file [H3Core.java](./src/main/java/com/uber/h3core/H3Core.java), and support
 for the Linux x64 and Darwin x64 platforms.
 
 ## Unreleased Changes
+### Added
+- Added support for x86 and x86-64 architectures on Android.
 
 ## [4.5.1] - 2026-10-15
 ### Changed
