@@ -216,7 +216,7 @@ for image in $DOCKCROSS_IMAGES; do
 
     SPECIAL_X86_FLAGS=""
     if [ "$image" = "linux-x86" ]; then
-        SPECIAL_X86_FLAGS="-DCMAKE_C_FLAGS=\"-msse2 -mfpmath=sse\""
+        SPECIAL_X86_FLAGS='-DCMAKE_C_FLAGS="-msse2 -mfpmath=sse"'
     fi
 
     # Perform the actual build inside Docker
