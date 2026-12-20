@@ -56,7 +56,7 @@ H3-Java provides bindings to the H3 library, which is written in C. The built ar
 | Windows          | x64, x86
 | Darwin (Mac OSX) | x64, ARM64
 | FreeBSD          | x64
-| Android          | ARM, ARM64
+| Android          | ARM, ARM64, x86, x86-64
 
 You may be able to build H3-Java locally if you need to use an operating system or architecture not listed above.
 

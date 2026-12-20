@@ -82,7 +82,7 @@ task buildH3Android(type: Exec) {
     dependsOn compileJava
     workingDir "${projectDir}"
     commandLine './src/main/c/h3-java/build-h3.sh', h3GitRemote, h3GitReference, 'true',
-            h3SystemPrune, h3DockcrossTag, 'android-arm android-arm64',
+            h3SystemPrune, h3DockcrossTag, 'android-arm android-arm64 android-x86 android-x86_64',
             h3GithubArtifactsUse, h3GithubArtifactsByRun
     outputs.dir("${projectDir}/src/main/resources")
 }
@@ -165,6 +165,8 @@ task androidJar(type: Jar) {
     from(sourceSets.main.resources) {
         include 'android-arm/**'
         include 'android-arm64/**'
+        include 'android-x86/**'
+        include 'android-x86_64/**'
         include 'META-INF/**'
     }
     
@@ -210,7 +212,17 @@ task androidAar(type: Zip) {
     from('src/main/resources/android-arm64') {
         into 'jni/arm64-v8a'
     }
-    
+
+    // Map android-x86 to x86 (32-bit x86)
+    from('src/main/resources/android-x86') {
+        into 'jni/x86'
+    }
+
+    // Map android-x86_64 to x86_64 (64-bit x86)
+    from('src/main/resources/android-x86_64') {
+        into 'jni/x86_64'
+    }
+
     from(androidJar.outputs.files) {
         rename { 'classes.jar' }
     }

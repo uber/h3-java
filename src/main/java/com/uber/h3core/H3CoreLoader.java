@@ -130,6 +130,13 @@ public final class H3CoreLoader {
     }
   }
 
+  private static String resourceDirName(OperatingSystem os, String arch) {
+    if (os == OperatingSystem.ANDROID && arch.equals(ARCH_X64)) {
+      return String.format("%s-x86_64", os.getDirName());
+    }
+    return String.format("%s-%s", os.getDirName(), arch);
+  }
+
   /**
    * For use when the H3 library should be unpacked from the JAR and loaded. The native library for
    * the specified operating system and architecture will be extract.
@@ -149,7 +156,7 @@ public final class H3CoreLoader {
     // loading the shared object at the same time, bad things could happen.
 
     if (libraryFile == null) {
-      final String dirName = String.format("%s-%s", os.getDirName(), arch);
+      final String dirName = resourceDirName(os, arch);
       final String libName = String.format("libh3-java%s", os.getSuffix());
 
       final File newLibraryFile = createTempLibraryFile(os);
