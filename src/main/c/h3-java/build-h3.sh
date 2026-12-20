@@ -216,6 +216,9 @@ for image in $DOCKCROSS_IMAGES; do
     if [ "$image" = "linux-x86" ]; then
         SPECIAL_FLAGS="-DCMAKE_C_FLAGS=-msse2 -mfpmath=sse"
     fi
+    if [ "$image" = "windows-static-x86" ]; then
+        SPECIAL_FLAGS="-DCMAKE_C_FLAGS=-msse2 -mfpmath=sse"
+    fi
 
     # Perform the actual build inside Docker
     $BUILD_ROOT/dockcross --args "-v $JAVA_HOME:/java" src/main/c/h3-java/build-h3-docker.sh "$BUILD_ROOT" "$UPGRADE_CMAKE" "$CMAKE_ROOT" "$SPECIAL_FLAGS"
