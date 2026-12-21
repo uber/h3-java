@@ -6,6 +6,8 @@ file [H3Core.java](./src/main/java/com/uber/h3core/H3Core.java), and support
 for the Linux x64 and Darwin x64 platforms.
 
 ## Unreleased Changes
+
+## [4.6.0] - 2026-12-20
 ### Added
 - `edgeToVertexes` function. (#220)
 
