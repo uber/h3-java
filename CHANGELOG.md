@@ -13,6 +13,9 @@ for the Linux x64 and Darwin x64 platforms.
 - Upgraded the core library to v4.6.0. (#220)
 - Added support for x86 and x86-64 architectures on Android. (#221)
 
+### Fixed
+- Include ProGuard/R8 rules in the Android AAR to preserve classes and constructors used by JNI. (#215)
+
 ## [4.5.1] - 2026-10-15
 ### Changed
 - Releases are signed with a new key, and the release process was updated. (#216, #217)
