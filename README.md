@@ -24,8 +24,14 @@ Add it to your pom.xml:
 
 Or, using Gradle:
 
-```gradle
-compile("com.uber:h3:4.6.0")
+```groovy
+implementation("com.uber:h3:4.6.0")
+```
+
+On Android, use the Android-specific artifact:
+
+```groovy
+implementation("com.uber:h3-android:4.6.0")
 ```
 
 Encode a location into a hexagon address:
