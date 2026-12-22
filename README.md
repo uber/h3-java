@@ -25,7 +25,7 @@ Add it to your pom.xml:
 Or, using Gradle:
 
 ```gradle
-compile("com.uber:h3:4.6.0")
+implementation("com.uber:h3:4.6.0")
 ```
 
 Encode a location into a hexagon address:
