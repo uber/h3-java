@@ -24,13 +24,13 @@ Add it to your pom.xml:
 
 Or, using Gradle:
 
-```gradle
+```groovy
 implementation("com.uber:h3:4.6.0")
 ```
 
 On Android, use the Android-specific artifact:
 
-```gradle
+```groovy
 implementation("com.uber:h3-android:4.6.0")
 ```
 
