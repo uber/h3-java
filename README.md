@@ -28,6 +28,12 @@ Or, using Gradle:
 implementation("com.uber:h3:4.6.0")
 ```
 
+On Android, use the Android-specific artifact:
+
+```gradle
+implementation("com.uber:h3-android:4.6.0")
+```
+
 Encode a location into a hexagon address:
 
 ```java
